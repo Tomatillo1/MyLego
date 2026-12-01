@@ -8,8 +8,9 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		// Fonctions Node (sharp et argon2 sont des modules natifs : pas d'edge)
-		adapter: adapter({ runtime: 'nodejs22.x' })
+		// Fonctions Node (sharp et argon2 sont des modules natifs : pas d'edge).
+		// Région arn1 (Stockholm) : au plus près de la base Supabase (eu-north-1).
+		adapter: adapter({ runtime: 'nodejs22.x', regions: ['arn1'] })
 	}
 };
 

@@ -9,7 +9,8 @@ let seq = 0;
 export const toast = $state<{ current: ToastData | null }>({ current: null });
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-export function showToast(t: Omit<ToastData, 'id'>, ms = 6000) {
+/** Toast court ; un peu plus long s'il propose « Annuler », pour laisser le temps de taper. */
+export function showToast(t: Omit<ToastData, 'id'>, ms = t.action ? 3000 : 2000) {
 	clearTimeout(timer);
 	toast.current = { ...t, id: ++seq };
 	timer = setTimeout(() => (toast.current = null), ms);

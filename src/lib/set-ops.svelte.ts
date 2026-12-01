@@ -1,3 +1,4 @@
+import { invalidateAll } from '$app/navigation';
 import { callAction, failureMessage } from '$lib/actions';
 import { network } from '$lib/online.svelte';
 import { showToast } from '$lib/toast.svelte';
@@ -15,7 +16,10 @@ async function guarded(legoId: string, fn: () => Promise<void>) {
 	if (pending.ids.has(legoId)) return;
 	pending.ids.add(legoId);
 	try {
+		// fn affiche son toast dès la réponse du serveur ; on recharge ensuite les données
+		// (le bouton reste désactivé jusque-là pour éviter un état incohérent).
 		await fn();
+		await invalidateAll();
 	} finally {
 		pending.ids.delete(legoId);
 	}

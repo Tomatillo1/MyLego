@@ -58,8 +58,20 @@ export function countCatalogue(f: Filters, now = new Date()) {
 	return prisma.lego.count({ where: legoWhere(f, now) });
 }
 
-/** Thèmes disponibles et bornes pour le panneau de filtres. */
-export async function catalogueFacets() {
+type Facets = { themes: string[]; priceMax: number; piecesMax: number };
+const FACETS_TTL = 60_000;
+let facetsCache: { at: number; value: Promise<Facets> } | null = null;
+
+/** Thèmes disponibles et bornes pour le panneau de filtres (cache mémoire de 60 s). */
+export function catalogueFacets(now = Date.now()): Promise<Facets> {
+	if (facetsCache && now - facetsCache.at < FACETS_TTL) return facetsCache.value;
+	const value = loadFacets();
+	facetsCache = { at: now, value };
+	value.catch(() => (facetsCache = null));
+	return value;
+}
+
+async function loadFacets(): Promise<Facets> {
 	const [themes, agg] = await Promise.all([
 		prisma.lego.groupBy({ by: ['theme'], orderBy: { theme: 'asc' } }),
 		prisma.lego.aggregate({

@@ -1,9 +1,9 @@
 <script lang="ts">
-	import BrickArt from './BrickArt.svelte';
+	import { asset } from '$app/paths';
 
-	/** Image du set, ou briques si l'image est absente / logo par défaut / en erreur. */
-	type Props = { imageUrl: string; seed: string; alt?: string; size?: number };
-	let { imageUrl, seed, alt = '', size }: Props = $props();
+	/** Image du set, ou logo de l'app si l'image est absente / logo par défaut / en erreur. */
+	type Props = { imageUrl: string; alt?: string };
+	let { imageUrl, alt = '' }: Props = $props();
 	let failed = $state(false);
 	const usable = $derived(!!imageUrl && !imageUrl.includes('/logos/') && !failed);
 </script>
@@ -18,5 +18,5 @@
 		onerror={() => (failed = true)}
 	/>
 {:else}
-	<BrickArt {seed} {size} />
+	<img class="set-img logo-fallback" src={asset('/icons/icon-192.png')} {alt} decoding="async" />
 {/if}

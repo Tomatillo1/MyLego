@@ -71,9 +71,7 @@
 			</div>
 		{/if}
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href résolu ci-dessus -->
-		<a {href} aria-label="Voir {lego.name}"
-			><SetMedia imageUrl={lego.imageUrl} seed={lego.setNumber} /></a
-		>
+		<a {href} aria-label="Voir {lego.name}"><SetMedia imageUrl={lego.imageUrl} /></a>
 	</div>
 	<div class="body">
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href résolu ci-dessus -->

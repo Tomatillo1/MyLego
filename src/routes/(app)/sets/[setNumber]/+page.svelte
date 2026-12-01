@@ -39,7 +39,7 @@
 	<OfflineBanner />
 	<div class="detail-media">
 		{#if l.retired}<span class="badge-retired">Retiré</span>{/if}
-		<SetMedia imageUrl={l.imageUrl} seed={l.setNumber} alt={l.name} size={19} />
+		<SetMedia imageUrl={l.imageUrl} alt={l.name} />
 	</div>
 	<div class="detail-sheet">
 		<h1>{l.name}</h1>

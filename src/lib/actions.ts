@@ -1,10 +1,10 @@
 import { deserialize } from '$app/forms';
-import { invalidateAll } from '$app/navigation';
 import type { ActionResult } from '@sveltejs/kit';
 
 /**
  * Appelle une form action SvelteKit de la page courante (ex. « ?/collect »)
- * hors d'un <form>, puis recharge les données. Le serveur identifie
+ * hors d'un <form>. Ne recharge PAS les données : l'appelant affiche d'abord
+ * son retour (toast) puis appelle invalidateAll(). Le serveur identifie
  * l'utilisateur par sa session : aucun id utilisateur n'est envoyé.
  */
 export async function callAction(
@@ -25,7 +25,6 @@ export async function callAction(
 		result = { type: 'failure', status: 0, data: { message: 'Connexion impossible. Réessaie.' } };
 	}
 	if (result.type === 'redirect') location.href = result.location;
-	await invalidateAll();
 	return result;
 }
 

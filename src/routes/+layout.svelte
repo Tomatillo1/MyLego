@@ -2,6 +2,7 @@
 	import './layout.css';
 	import IconSprite from '$lib/components/IconSprite.svelte';
 	import { beforeNavigate } from '$app/navigation';
+	import { onMount } from 'svelte';
 
 	let { children } = $props();
 
@@ -13,6 +14,16 @@
 		if (nav.to.url.origin !== location.origin) return;
 		nav.cancel();
 		location.assign(nav.to.url.href);
+	});
+
+	// iOS ignore user-scalable=no : on bloque le pincement (gestes propriétaires de Safari).
+	onMount(() => {
+		const block = (e: Event) => e.preventDefault();
+		const events = ['gesturestart', 'gesturechange', 'gestureend'];
+		for (const ev of events) document.addEventListener(ev, block, { passive: false });
+		return () => {
+			for (const ev of events) document.removeEventListener(ev, block);
+		};
 	});
 </script>
 

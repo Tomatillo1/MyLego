@@ -8,7 +8,7 @@
 
 <div class="mini">
 	<div class="mini-media">
-		<SetMedia imageUrl={lego.imageUrl} seed={lego.setNumber} size={4.2} />
+		<SetMedia imageUrl={lego.imageUrl} />
 	</div>
 	<div class="mini-txt">
 		<b>{lego.name}</b><span>#{lego.setNumber} · {formatPrice(lego.priceCents)}</span>

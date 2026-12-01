@@ -14,19 +14,20 @@ export async function addToWishlist(
 	legoId: string,
 	priority: Priority
 ): Promise<void> {
-	await prisma.$transaction(async (tx) => {
-		const lego = await tx.lego.findUnique({ where: { id: legoId }, select: { id: true } });
-		if (!lego) throw notFound();
-		const owned = await tx.collectionItem.findUnique({
+	// Deux lectures en parallèle (au lieu d'une transaction séquentielle) : moins d'allers-retours.
+	const [lego, owned] = await Promise.all([
+		prisma.lego.findUnique({ where: { id: legoId }, select: { id: true } }),
+		prisma.collectionItem.findUnique({
 			where: { userId_legoId: { userId, legoId } },
 			select: { legoId: true }
-		});
-		if (owned) throw conflict('Ce set est déjà dans ta collection');
-		await tx.wishlistItem.upsert({
-			where: { userId_legoId: { userId, legoId } },
-			create: { userId, legoId, priority },
-			update: { priority }
-		});
+		})
+	]);
+	if (!lego) throw notFound();
+	if (owned) throw conflict('Ce set est déjà dans ta collection');
+	await prisma.wishlistItem.upsert({
+		where: { userId_legoId: { userId, legoId } },
+		create: { userId, legoId, priority },
+		update: { priority }
 	});
 }
 
