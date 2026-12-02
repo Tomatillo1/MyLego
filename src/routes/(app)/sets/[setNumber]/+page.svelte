@@ -16,12 +16,13 @@
 	let sheet = $state<'add' | 'edit' | null>(null);
 
 	const retireLabel = $derived.by(() => {
-		if (!l.removedFromStoreOn) return null;
+		// Retiré : on masque la date (pas toujours fiable pour les sets retirés).
+		if (l.retired || !l.removedFromStoreOn) return null;
 		const d = new Date(l.removedFromStoreOn).toLocaleDateString('fr-FR', {
 			month: 'long',
 			year: 'numeric'
 		});
-		return l.retired ? `Retiré depuis ${d}` : `Retrait prévu : ${d}`;
+		return `Retrait prévu : ${d}`;
 	});
 
 	function onPriority(p: Priority) {
