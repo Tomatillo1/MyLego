@@ -81,7 +81,7 @@
 		--nav-active: #f2b544;
 		--fab-bg: linear-gradient(135deg, #ffd27a, #e9a12e);
 		--fab-text: #1a1305;
-		--fab-shadow: 0 0 0 5px rgba(242, 181, 68, 0.12), 0 10px 30px -6px rgba(242, 181, 68, 0.6);
+		--fab-shadow: none;
 		--fab-radius: 50%;
 
 		--avatar-bg: linear-gradient(135deg, #f2b544, #ff6b8b);
@@ -2071,7 +2071,18 @@
 		width: 1px;
 		height: 1px;
 	}
-	.media img.set-img {
+	/* L'image remplit le cadre (positionnée en absolu) : centrée et toujours entière.
+	   Les % de taille dans une cellule de grille à hauteur « auto » cassent sous Safari
+	   (image à sa taille réelle, décalée et coupée). */
+	.media > a {
+		position: absolute;
+		inset: 0;
+	}
+	.media img.set-img,
+	.detail-media img.set-img {
+		position: absolute;
+		inset: 0;
+		margin: auto;
 		width: 78%;
 		height: 78%;
 		object-fit: contain;
@@ -2079,7 +2090,6 @@
 	.detail-media img.set-img {
 		width: 80%;
 		height: 80%;
-		object-fit: contain;
 	}
 	.mini-media img {
 		width: 100%;
@@ -2117,9 +2127,12 @@
 	}
 
 	/* ---------- Effets propres au thème Collector Dark ---------- */
-	.screen {
-		background-image: radial-gradient(ellipse at 20% 0%, rgba(242, 181, 68, 0.09), transparent 50%);
-		background-attachment: fixed;
+	/* Fond uni (plus de dégradé doré) : la barre d'état iOS, transparente, prend la même couleur */
+	@media (max-width: 480px) {
+		html,
+		body {
+			background-color: var(--bg);
+		}
 	}
 
 	/* Verre dépoli */
