@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { withFilters } from '$lib/nav-memory.svelte';
 	import { formatInt, formatPrice, formatSets, PRIORITY_META, type Priority } from '$lib/domain';
 	import { collect, pending, setPriority, uncollect, unwish, wish } from '$lib/set-ops.svelte';
 	import Icon from '$lib/components/Icon.svelte';
@@ -35,7 +36,7 @@
 
 <svelte:head><title>{l.name} · myLego</title></svelte:head>
 
-<Topbar title="Fiche set" back={resolve('/catalogue')} />
+<Topbar title="Fiche set" back={withFilters('/catalogue', resolve('/catalogue'))} />
 <main class="content">
 	<OfflineBanner />
 	<div class="detail-media">

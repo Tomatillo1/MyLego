@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
+	import { withFilters } from '$lib/nav-memory.svelte';
 	import { formatInt } from '$lib/domain';
 	import { showToast } from '$lib/toast.svelte';
 	import Avatar from '$lib/components/Avatar.svelte';
@@ -78,7 +79,7 @@
 
 <svelte:head><title>Mon profil · myLego</title></svelte:head>
 
-<Topbar title="Mon profil" back={resolve('/catalogue')} />
+<Topbar title="Mon profil" back={withFilters('/catalogue', resolve('/catalogue'))} />
 <main class="content">
 	<OfflineBanner />
 	<div class="profile-hero">

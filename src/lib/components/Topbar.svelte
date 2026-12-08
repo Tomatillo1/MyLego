@@ -1,12 +1,14 @@
 <script lang="ts">
+	import { navMemory } from '$lib/nav-memory.svelte';
 	import Icon from './Icon.svelte';
 
 	type Props = { title: string; back?: string };
 	let { title, back }: Props = $props();
 
 	function goBack(e: MouseEvent) {
-		// Retour à la page d'origine si on vient de l'app, sinon lien de repli
-		if (history.length > 1 && document.referrer.startsWith(location.origin)) {
+		// Retour à la page d'origine (avec ses filtres) si on vient de l'app, sinon lien de repli.
+		// document.referrer ne change pas lors des navigations internes : on suit l'app nous-mêmes.
+		if (navMemory.inApp && history.length > 1) {
 			e.preventDefault();
 			history.back();
 		}
